@@ -45,7 +45,7 @@ paths:
               example:
                 detail: Поликлиника не найдена.
         '409':
-          description: Новые часы исключают будущий приём.
+          description: Новые часы исключают незавершённый приём с кабинетом или активной записью пациента, в том числе без кабинета.
           content:
             application/json:
               schema:
@@ -357,13 +357,18 @@ paths:
                 type: string
               example: /api/rooms/21/assignments/501
         '404':
-          description: Слот не найден.
+          description: Не найден кабинет, его отделение или слот.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-              example:
-                detail: Слот не найден.
+              examples:
+                slot:
+                  value: {detail: Слот не найден.}
+                room:
+                  value: {detail: Кабинет не найден.}
+                department:
+                  value: {detail: Отделение не найдено.}
         '409':
           description: П1. Врач уже принимает в другом кабинете в это время. П2. В кабинете уже принимает
             другой врач. П3. На эту дату врачу уже назначен другой кабинет. П4. Приём выходит за часы
@@ -395,6 +400,8 @@ paths:
                 conflict7:
                   value:
                     detail: Кабинет не подходит по специальности.
+                duplicateVisit:
+                  value: {detail: У врача уже есть приём в этом кабинете в это время.}
                 conflict8:
                   value:
                     detail: Слот не соответствует шагу расписания.
